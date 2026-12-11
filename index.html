@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مُرشِد - مساعد طلاب جامعة أم درمان الإسلامية</title>
+<meta name="theme-color" content="#0F5C3A">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
+    background: #F6F2E8; color: #1B2B22;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 48px 20px 120px; box-sizing: border-box;
+  }
+  img.logo { width: 120px; height: 120px; }
+  h1 { color: #0F5C3A; margin: 16px 0 4px; font-size: 32px; }
+  p  { margin: 4px 0; color: #4a5a50; line-height: 1.7; max-width: 420px; }
+  .hint { margin-top: 28px; padding: 12px 16px; background: #fff; border-radius: 12px;
+          border: 1px solid #E3DCC8; font-size: 15px; }
+  df-messenger {
+    --df-messenger-bot-message: #FFFFFF;
+    --df-messenger-user-message: #0F5C3A;
+    --df-messenger-font-color: #1B2B22;
+    --df-messenger-button-titlebar-color: #0F5C3A;
+    --df-messenger-button-titlebar-font-color: #FFFFFF;
+    --df-messenger-chat-background-color: #F6F2E8;
+    --df-messenger-send-icon: #C9A24A;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+  <img class="logo" src="icon-512.png" alt="شعار مُرشِد">
+  <h1>مُرشِد</h1>
+  <p>مساعدك الأكاديمي لطلاب جامعة أم درمان الإسلامية</p>
+  <p class="hint">اضغط على زر المحادثة في أسفل الشاشة واسأل عن الرسوم أو التسجيل أو التقويم الأكاديمي.</p>
+
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+  <df-messenger
+    chat-title="مُرشِد"
+    agent-id="231ad580-e025-411b-bb02-ec3431c3d77a"
+    language-code="ar"
+    expand="true">
+  </df-messenger>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+</script>
+<script>
+(function () {
+  var chatCss =
+    "@media (max-width: 600px){" +
+    ".chat-wrapper{position:fixed!important;top:0!important;left:0!important;" +
+    "right:0!important;bottom:90px!important;width:100vw!important;" +
+    "height:auto!important;max-width:none!important;max-height:none!important;" +
+    "border-radius:0!important;}}";
+  var iconCss = "#widgetIcon{z-index:2147483647!important;}";
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    var m = document.querySelector("df-messenger");
+    if (m && m.shadowRoot) {
+      if (!m.shadowRoot.querySelector("#murshid-icon-style")) {
+        var s1 = document.createElement("style");
+        s1.id = "murshid-icon-style";
+        s1.textContent = iconCss;
+        m.shadowRoot.appendChild(s1);
+      }
+      var chat = m.shadowRoot.querySelector("df-messenger-chat");
+      if (chat && chat.shadowRoot) {
+        if (!chat.shadowRoot.querySelector("#murshid-chat-style")) {
+          var s2 = document.createElement("style");
+          s2.id = "murshid-chat-style";
+          s2.textContent = chatCss;
+          chat.shadowRoot.appendChild(s2);
+        }
+        clearInterval(timer);
+      }
+    }
+    if (tries > 60) clearInterval(timer);
+  }, 500);
+})();
+</script>
+</body>
+</html>
