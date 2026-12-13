@@ -76,7 +76,9 @@
     "background-image:url('https://madness710.github.io/murshid/watermark.png?v=1')!important;" +
     "background-repeat:no-repeat!important;background-position:center!important;" +
     "background-size:min(75%,360px) auto!important;}" +
-   "#messageList{background:transparent!important;}" +
+    "#messageList{background:transparent!important;}";
+  var inputCss =
+    "*:focus,*:focus-visible{outline:none!important;box-shadow:none!important;}" +
     ".input-box-wrapper,.input-box-wrapper *{border:none!important;" +
     "outline:none!important;box-shadow:none!important;}" +
     "input,textarea,[contenteditable]{border:none!important;" +
@@ -95,7 +97,20 @@
     }
   }
 
-  var arrowDone = false, listDone = false, tries = 0;
+  function findFirst(root, sel) {
+    var found = root.querySelector(sel);
+    if (found) return found;
+    var all = root.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].shadowRoot) {
+        var r = findFirst(all[i].shadowRoot, sel);
+        if (r) return r;
+      }
+    }
+    return null;
+  }
+
+  var arrowDone = false, listDone = false, inputDone = false, tries = 0;
   var timer = setInterval(function () {
     tries++;
     var m = document.querySelector("df-messenger");
@@ -122,9 +137,15 @@
           addStyle(list.shadowRoot, "murshid-list-style", listCss);
           listDone = true;
         }
+
+        var box = findFirst(chat.shadowRoot, ".input-box-wrapper");
+        if (box) {
+          addStyle(box.getRootNode(), "murshid-input-style", inputCss);
+          inputDone = true;
+        }
       }
     }
-    if ((arrowDone && listDone) || tries > 600) clearInterval(timer);
+    if ((arrowDone && listDone && inputDone) || tries > 600) clearInterval(timer);
   }, 500);
 })();
 </script>
