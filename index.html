@@ -21,27 +21,32 @@
   p  { margin: 4px 0; color: #4a5a50; line-height: 1.7; max-width: 420px; }
   .hint { margin-top: 28px; padding: 12px 16px; background: #fff; border-radius: 12px;
           border: 1px solid #E3DCC8; font-size: 15px; }
-  df-messenger {
+ df-messenger {
     --df-messenger-bot-message: #FFFFFF;
-    --df-messenger-user-message: #0F5C3A;
+    --df-messenger-user-message: #D6E8DB;
     --df-messenger-font-color: #1B2B22;
     --df-messenger-button-titlebar-color: #0F5C3A;
     --df-messenger-button-titlebar-font-color: #FFFFFF;
     --df-messenger-chat-background-color: #F6F2E8;
-    --df-messenger-send-icon: #C9A24A;
+    --df-messenger-input-box-color: #FFFFFF;
+    --df-messenger-input-font-color: #1B2B22;
+    --df-messenger-input-placeholder-font-color: #6B7A70;
+    --df-messenger-send-icon: #0F5C3A;
+    --df-messenger-minimized-chat-close-icon-color: #FFFFFF;
     z-index: 999;
-  }
+}
 </style>
 </head>
 <body>
   <img class="logo" src="icon-512.png" alt="شعار مُرشِد">
   <h1>مُرشِد</h1>
   <p>مساعدك الأكاديمي لطلاب جامعة أم درمان الإسلامية</p>
-  <p class="hint">اضغط على زر المحادثة في أسفل الشاشة واسأل عن الرسوم أو التسجيل أو التقويم الأكاديمي.</p>
+  <p class="hint">اضغط على زر المحادثة في أسفل الشاشة للتحدث مع مرشد.</p>
 
   <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
   <df-messenger
     chat-title="مُرشِد"
+    chat-icon="https://madness710.github.io/murshid/app-icon-192.png"
     agent-id="231ad580-e025-411b-bb02-ec3431c3d77a"
     language-code="ar"
     expand="true">
