@@ -68,29 +68,44 @@
     "height:auto!important;max-width:none!important;max-height:none!important;" +
     "border-radius:0!important;}}";
   var iconCss = "#widgetIcon{z-index:2147483647!important;}";
+  var titleCss =
+    "#dfTitlebar{transform:translateX(14px)!important;}" +
+    "#minimizeIcon{transform:none!important;width:24px!important;height:24px!important;}";
+  var backArrow =
+    '<path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="#FFFFFF"/>';
+
+  function addStyle(root, id, css) {
+    if (root && !root.querySelector("#" + id)) {
+      var s = document.createElement("style");
+      s.id = id;
+      s.textContent = css;
+      root.appendChild(s);
+    }
+  }
+
   var tries = 0;
   var timer = setInterval(function () {
     tries++;
     var m = document.querySelector("df-messenger");
     if (m && m.shadowRoot) {
-      if (!m.shadowRoot.querySelector("#murshid-icon-style")) {
-        var s1 = document.createElement("style");
-        s1.id = "murshid-icon-style";
-        s1.textContent = iconCss;
-        m.shadowRoot.appendChild(s1);
-      }
+      addStyle(m.shadowRoot, "murshid-icon-style", iconCss);
       var chat = m.shadowRoot.querySelector("df-messenger-chat");
       if (chat && chat.shadowRoot) {
-        if (!chat.shadowRoot.querySelector("#murshid-chat-style")) {
-          var s2 = document.createElement("style");
-          s2.id = "murshid-chat-style";
-          s2.textContent = chatCss;
-          chat.shadowRoot.appendChild(s2);
+        addStyle(chat.shadowRoot, "murshid-chat-style", chatCss);
+        var tb = chat.shadowRoot.querySelector("df-messenger-titlebar");
+        if (tb && tb.shadowRoot) {
+          addStyle(tb.shadowRoot, "murshid-title-style", titleCss);
+          var icon = tb.shadowRoot.querySelector("#minimizeIcon");
+          if (icon && !icon.getAttribute("data-murshid")) {
+            icon.setAttribute("viewBox", "0 0 24 24");
+            icon.setAttribute("data-murshid", "1");
+            icon.innerHTML = backArrow;
+            clearInterval(timer);
+          }
         }
-        clearInterval(timer);
       }
     }
-    if (tries > 60) clearInterval(timer);
+    if (tries > 600) clearInterval(timer);
   }, 500);
 })();
 </script>
