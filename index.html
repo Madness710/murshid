@@ -9,6 +9,7 @@
 <link rel="icon" href="app-icon-192.png">
 <link rel="apple-touch-icon" href="app-icon-192.png">
 <style>
+  main { min-height: 80vh; touch-action: pan-y pinch-zoom; }
   body { margin:0; font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif; background:#F6F2E8; color:#1B2B22; line-height:1.7; }
   nav { position:sticky; top:0; background:#0F5C3A; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px; padding:10px 16px; }
   nav strong { color:#fff; font-size:22px; display:flex; align-items:center; gap:8px; }
@@ -249,6 +250,33 @@
     var box = findFirst(chat.shadowRoot, ".input-box-wrapper");
     if (box) addStyle(box.getRootNode(), "murshid-input-style", inputCss);
   }, 500);
+})();
+</script>
+  <script>
+(function () {
+  var pages = ["home", "topics", "about"];
+  var x = null, y = null;
+
+  document.addEventListener("touchstart", function (e) {
+    
+    if (e.touches.length > 1 || e.target.closest("df-messenger")) { x = null; return; }
+    x = e.touches[0].clientX;
+    y = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener("touchend", function (e) {
+    if (x === null) return;
+    var dx = e.changedTouches[0].clientX - x;
+    var dy = e.changedTouches[0].clientY - y;
+    x = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+
+    var i = pages.indexOf(location.hash.slice(1));
+    if (i < 0) i = 0;
+  
+    var next = i + (dx > 0 ? 1 : -1);
+    if (next >= 0 && next < pages.length) location.hash = pages[next];
+  }, { passive: true });
 })();
 </script>
 </body>
