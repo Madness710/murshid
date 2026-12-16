@@ -43,14 +43,16 @@
   <p>مساعد أكاديمي لطلاب جامعة أم درمان الإسلامية</p>
   <p class="hint">اضغط على زر المحادثة في أسفل الشاشة للتحدث مع مرشد.</p>
 
-  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
-  <df-messenger
-    chat-title="مُرشِد"
-    chat-icon="https://madness710.github.io/murshid/app-icon-192.png"
-    agent-id="231ad580-e025-411b-bb02-ec3431c3d77a"
-    language-code="ar"
-    expand="true">
-  </df-messenger>
+ <script src="https://www.gstatic.com/dialogflow-console/fast/messenger-cx/bootstrap.js?v=1"></script>
+<df-messenger
+  df-cx="true"
+  location="global"
+  chat-title="مُرشِد"
+  chat-icon="https://madness710.github.io/murshid/app-icon-192.png"
+  agent-id="4ebcbad1-264b-4754-92f3-9b788bc10362"
+  language-code="ar"
+  expand="true">
+</df-messenger>
 
 <script>
   if ("serviceWorker" in navigator) {
