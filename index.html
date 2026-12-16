@@ -9,53 +9,70 @@
 <link rel="icon" href="app-icon-192.png">
 <link rel="apple-touch-icon" href="app-icon-192.png">
 <style>
-  html, body { margin: 0; height: 100%; }
-  body {
-    font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
-    background: #F6F2E8; color: #1B2B22;
-    display: flex; flex-direction: column; align-items: center;
-    text-align: center; padding: 48px 20px 120px; box-sizing: border-box;
+  body { margin:0; font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif; background:#F6F2E8; color:#1B2B22; line-height:1.7; }
+  nav { position:sticky; top:0; background:#0F5C3A; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px; padding:10px 16px; }
+  nav strong { color:#fff; font-size:22px; }
+  nav a { color:#fff; text-decoration:none; padding:6px 10px; display:inline-block; }
+  main { max-width:560px; margin:auto; padding:28px 20px 120px; text-align:center; }
+  .logo { width:96px; height:96px; }
+  h1 { color:#0F5C3A; margin:8px 0 0; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0 12px; }
+  button { font:inherit; font-size:17px; padding:16px 8px; border-radius:12px; border:2px solid #0F5C3A; background:#fff; color:#0F5C3A; cursor:pointer; }
+  button[aria-pressed="true"], #ask { background:#0F5C3A; color:#fff; }
+  #info { min-height:56px; }
+  #ask { width:100%; }
+  section { margin-top:40px; scroll-margin-top:100px; }
+  df-messenger {
+    --df-messenger-bot-message:#FFFFFF;
+    --df-messenger-user-message:#D6E8DB;
+    --df-messenger-font-color:#1B2B22;
+    --df-messenger-button-titlebar-color:#0F5C3A;
+    --df-messenger-button-titlebar-font-color:#FFFFFF;
+    --df-messenger-chat-background-color:#F6F2E8;
+    --df-messenger-input-box-color:#FFFFFF;
+    --df-messenger-input-font-color:#1B2B22;
+    --df-messenger-input-placeholder-font-color:#6B7A70;
+    --df-messenger-send-icon:#0F5C3A;
+    --df-messenger-minimized-chat-close-icon-color:#FFFFFF;
+    z-index:999;
   }
-  img.logo { width: 120px; height: 120px; }
-  h1 { color: #0F5C3A; margin: 16px 0 4px; font-size: 32px; }
-  p  { margin: 4px 0; color: #4a5a50; line-height: 1.7; max-width: 420px; }
-  .hint { margin-top: 28px; padding: 12px 16px; background: #fff; border-radius: 12px;
-          border: 1px solid #E3DCC8; font-size: 15px; }
- df-messenger {
-    --df-messenger-bot-message: #FFFFFF;
-    --df-messenger-user-message: #D6E8DB;
-    --df-messenger-font-color: #1B2B22;
-    --df-messenger-button-titlebar-color: #0F5C3A;
-    --df-messenger-button-titlebar-font-color: #FFFFFF;
-    --df-messenger-chat-background-color: #F6F2E8;
-    --df-messenger-input-box-color: #FFFFFF;
-    --df-messenger-input-font-color: #1B2B22;
-    --df-messenger-input-placeholder-font-color: #6B7A70;
-    --df-messenger-send-icon: #0F5C3A;
-    --df-messenger-minimized-chat-close-icon-color: #FFFFFF;
-    z-index: 999;
-}
 </style>
 </head>
 <body>
-  <img class="logo" src="app-icon-512.png" alt="شعار مُرشِد">
-  <h1>مُرشِد</h1>
-  <p>مساعد أكاديمي لطلاب جامعة أم درمان الإسلامية</p>
-  <p class="hint">اضغط على زر المحادثة في أسفل الشاشة للتحدث مع مرشد.</p>
-  <h2>
-    <div class="grid">
-      <button data-q="التسجيل">"ما هي خطوات التسجيل"</button>
-        <button data-q="الرسوم">"ما هي خطوات الرسوم"</button>
-        <button data-q="الامتحانات">""</button>
-        <button data-q="الكليات">"ما هي كليات الجامعة"</button>
-    </div>
-  </h2>
+  <nav>
+    <strong>مُرشِد</strong>
+    <div><a href="#home">الرئيسية</a><a href="#topics">الخدمات</a><a href="#about">عن مرشد</a></div>
+  </nav>
+
+  <main id="home">
+    <img class="logo" src="app-icon-512.png" alt="شعار مُرشِد">
+    <h1>مُرشِد</h1>
+    <p>مساعد أكاديمي لطلاب جامعة أم درمان الإسلامية</p>
+
+    <section id="topics">
+      <h2>بماذا أساعدك؟</h2>
+      <div class="grid">
+        <button data-q="ما هي خطوات التسجيل؟">التسجيل</button>
+        <button data-q="كم رسوم كلية الهندسة للمستوى الأول؟">الرسوم</button>
+        <button data-q="متى تبدأ الامتحانات؟">الامتحانات</button>
+        <button data-q="ما هي كليات الجامعة؟">الكليات</button>
+      </div>
+      <p id="info" aria-live="polite">اختر موضوعًا لترى مثالًا على السؤال.</p>
+      <button id="ask">اسأل مرشد</button>
+    </section>
+
+    <section id="about">
+      <h2>عن مرشد</h2>
+      <p>مساعد محادثة يجيب عن أسئلة الطلاب الأكاديمية بالعربية.</p>
+    </section>
+  </main>
+
   <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
   <df-messenger
     chat-title="مُرشِد"
     chat-icon="https://madness710.github.io/murshid/app-icon-192.png"
     agent-id="231ad580-e025-411b-bb02-ec3431c3d77a"
-    language-code="ar"
+    language-code="ar">
   </df-messenger>
 
 <script>
@@ -64,15 +81,26 @@
       navigator.serviceWorker.register("sw.js").catch(function () {});
     });
   }
+
+  var buttons = document.querySelectorAll("[data-q]");
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      buttons.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      document.getElementById("info").textContent = "اكتب لمرشد مثلًا: «" + b.dataset.q + "»";
+    });
+  });
+  document.getElementById("ask").addEventListener("click", function () {
+    var m = document.querySelector("df-messenger");
+    var icon = m && m.shadowRoot && m.shadowRoot.querySelector("#widgetIcon");
+    if (icon) icon.click();
+  });
 </script>
 <script>
 (function () {
   var chatCss =
-    "@media (max-width: 600px){" +
-    ".chat-wrapper{position:fixed!important;top:0!important;left:0!important;" +
-    "right:0!important;bottom:90px!important;width:100vw!important;" +
-    "height:auto!important;max-width:none!important;max-height:none!important;" +
-    "border-radius:0!important;}}";
+    "@media (max-width:600px){.chat-wrapper{position:fixed!important;top:0!important;left:0!important;" +
+    "right:0!important;bottom:90px!important;width:100vw!important;height:auto!important;" +
+    "max-width:none!important;max-height:none!important;border-radius:0!important;}}";
   var iconCss = "#widgetIcon{z-index:2147483647!important;}";
   var titleCss =
     "#dfTitlebar{transform:translateX(-14px)!important;}" +
@@ -81,18 +109,13 @@
     ".message-list-wrapper{background-color:#F6F2E8!important;" +
     "background-image:url('https://madness710.github.io/murshid/watermark.png?v=1')!important;" +
     "background-repeat:no-repeat!important;background-position:center!important;" +
-    "background-size:min(75%,360px) auto!important;}" +
-    "#messageList{background:transparent!important;}";
+    "background-size:min(75%,360px) auto!important;}#messageList{background:transparent!important;}";
   var inputCss =
     "*:focus,*:focus-visible{outline:none!important;box-shadow:none!important;}" +
-    ".input-box-wrapper,.input-box-wrapper *{border:none!important;" +
-    "outline:none!important;box-shadow:none!important;}" +
-    "input,textarea,[contenteditable]{border:none!important;" +
-    "outline:none!important;box-shadow:none!important;" +
-    "background:transparent!important;-webkit-appearance:none!important;" +
-    "-webkit-tap-highlight-color:transparent!important;}";
-  var backArrow =
-    '<path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="#FFFFFF"/>';
+    ".input-box-wrapper,.input-box-wrapper *{border:none!important;outline:none!important;box-shadow:none!important;}" +
+    "input,textarea,[contenteditable]{border:none!important;outline:none!important;box-shadow:none!important;" +
+    "background:transparent!important;-webkit-appearance:none!important;-webkit-tap-highlight-color:transparent!important;}";
+  var backArrow = '<path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="#FFFFFF"/>';
 
   function addStyle(root, id, css) {
     if (root && !root.querySelector("#" + id)) {
@@ -102,7 +125,6 @@
       root.appendChild(s);
     }
   }
-
   function findFirst(root, sel) {
     var found = root.querySelector(sel);
     if (found) return found;
@@ -116,43 +138,30 @@
     return null;
   }
 
-  var arrowDone = false, listDone = false, inputDone = false, tries = 0;
-  var timer = setInterval(function () {
-    tries++;
+  setInterval(function () {
     var m = document.querySelector("df-messenger");
-    if (m && m.shadowRoot) {
-      addStyle(m.shadowRoot, "murshid-icon-style", iconCss);
-      var chat = m.shadowRoot.querySelector("df-messenger-chat");
-      if (chat && chat.shadowRoot) {
-        addStyle(chat.shadowRoot, "murshid-chat-style", chatCss);
+    if (!m || !m.shadowRoot) return;
+    addStyle(m.shadowRoot, "murshid-icon-style", iconCss);
+    var chat = m.shadowRoot.querySelector("df-messenger-chat");
+    if (!chat || !chat.shadowRoot) return;
+    addStyle(chat.shadowRoot, "murshid-chat-style", chatCss);
 
-        var tb = chat.shadowRoot.querySelector("df-messenger-titlebar");
-        if (tb && tb.shadowRoot) {
-          addStyle(tb.shadowRoot, "murshid-title-style", titleCss);
-          var icon = tb.shadowRoot.querySelector("#minimizeIcon");
-          if (icon && !icon.getAttribute("data-murshid")) {
-            icon.setAttribute("viewBox", "0 0 24 24");
-            icon.setAttribute("data-murshid", "1");
-            icon.innerHTML = backArrow;
-            arrowDone = true;
-          }
-        }
-
-        var list = chat.shadowRoot.querySelector("df-message-list");
-        if (list && list.shadowRoot) {
-          addStyle(list.shadowRoot, "murshid-list-style", listCss);
-          listDone = true;
-        }
-
-        var box = findFirst(chat.shadowRoot, ".input-box-wrapper");
-        if (box) {
-          addStyle(box.getRootNode(), "murshid-input-style", inputCss);
-          inputDone = true;
-        }
+    var tb = chat.shadowRoot.querySelector("df-messenger-titlebar");
+    if (tb && tb.shadowRoot) {
+      addStyle(tb.shadowRoot, "murshid-title-style", titleCss);
+      var icon = tb.shadowRoot.querySelector("#minimizeIcon");
+      if (icon && !icon.getAttribute("data-murshid")) {
+        icon.setAttribute("viewBox", "0 0 24 24");
+        icon.setAttribute("data-murshid", "1");
+        icon.innerHTML = backArrow;
       }
     }
-   if (tries > 100000) clearInterval(timer);
+    var list = chat.shadowRoot.querySelector("df-message-list");
+    if (list && list.shadowRoot) addStyle(list.shadowRoot, "murshid-list-style", listCss);
+    var box = findFirst(chat.shadowRoot, ".input-box-wrapper");
+    if (box) addStyle(box.getRootNode(), "murshid-input-style", inputCss);
   }, 500);
 })();
 </script>
 </body>
+</html>
