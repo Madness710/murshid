@@ -1,28 +1,40 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<!-- إعدادات الصفحة: الترميز، ملاءمة شاشة الهاتف، والعنوان -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>مُرشِد - مساعد لطلاب جامعة أم درمان الإسلامية</title>
+
+<!-- إعدادات التطبيق: لون الشريط، ملف التثبيت (manifest)، والأيقونات -->
 <meta name="theme-color" content="#0F5C3A">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="app-icon-192.png">
 <link rel="apple-touch-icon" href="app-icon-192.png">
+
 <style>
+  /* التنسيق العام لجسم الصفحة */
   body { margin:0; font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif; background:#F6F2E8; color:#1B2B22; line-height:1.7; }
+
+  /* شريط التنقل العلوي: الشعار والروابط */
   nav { position:sticky; top:0; background:#0F5C3A; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px; padding:10px 16px; }
   nav strong { color:#fff; font-size:22px; display:flex; align-items:center; gap:8px; }
   nav strong img { width:36px; height:36px; border-radius:50%; background:#fff; }
   nav a { color:#fff; text-decoration:none; padding:6px 10px; display:inline-block; }
   nav a[aria-current="page"] { border-bottom:3px solid #fff; }
+
+  /* منطقة المحتوى، الشعار، العنوان، والأزرار */
   main { max-width:560px; min-height:80vh; margin:auto; padding:28px 20px 120px; text-align:center; touch-action:pan-y pinch-zoom; }
   .logo { width:96px; height:96px; }
   h1 { color:#0F5C3A; margin:8px 0 0; }
   button { font:inherit; font-size:17px; padding:16px 8px; border-radius:12px; border:2px solid #0F5C3A; background:#fff; color:#0F5C3A; cursor:pointer; }
   #ask { width:100%; background:#0F5C3A; color:#fff; }
+
+  /* إظهار الصفحة النشطة فقط وإخفاء الباقي */
   .page { display:none; }
   .page.active { display:block; }
 
+  /* القوائم المنسدلة في صفحة الخدمات */
   .accordion { text-align:right; margin:16px 0; }
   .accordion-item { background:#fff; border:1px solid #E3DCC8; border-radius:12px; margin-bottom:8px; }
   .accordion-header { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:14px; cursor:pointer; font-weight:bold; color:#0F5C3A; list-style:none; }
@@ -31,6 +43,7 @@
   .accordion-item[open] .accordion-icon { transform:rotate(180deg); }
   .accordion-body { padding:0 14px 14px; }
 
+  /* ألوان نافذة المحادثة في الوضع النهاري */
   df-messenger {
     --df-messenger-bot-message:#FFFFFF;
     --df-messenger-user-message:#D6E8DB;
@@ -46,9 +59,7 @@
     z-index:999;
   }
 
-
-  
-  /* الوضع الليلي */
+  /* الوضع الليلي: ألوان الصفحة وزر التبديل والمحادثة */
   body.dark { background:#101813; color:#E6EFE9; }
   body.dark h1, body.dark .accordion-header { color:#7FCFA3; }
   body.dark .accordion-item { background:#1A261F; border-color:#2F4A3B; }
@@ -66,6 +77,7 @@
 </style>
 </head>
 <body>
+  <!-- شريط التنقل: اسم التطبيق، روابط الصفحات، وزر الوضع الليلي -->
   <nav>
     <strong><img src="app-icon-192.png" alt="">مُرشِد</strong>
     <div>
@@ -74,7 +86,9 @@
     </div>
   </nav>
 
+  <!-- المحتوى: ثلاث صفحات داخل ملف واحد -->
   <main>
+    <!-- الصفحة الرئيسية -->
     <section id="home" class="page">
       <img class="logo" src="app-icon-512.png" alt="شعار مُرشِد">
       <h1>مُرشِد</h1>
@@ -83,9 +97,11 @@
       <p>اضغط على دائرة المحادثة في أسفل الشاشة.</p>
     </section>
 
+    <!-- صفحة الخدمات -->
     <section id="topics" class="page">
       <img class="logo" src="app-icon-512.png" alt="شعار مُرشِد">
       <h2>بماذا أساعدك؟</h2>
+      <!-- قائمة الخدمات: كل عنصر يُفتح عند الضغط عليه -->
       <div class="accordion">
         <details class="accordion-item">
           <summary class="accordion-header">التسجيل <svg class="accordion-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="m2 5 6 6 6-6"></path></svg></summary>
@@ -108,9 +124,11 @@
           <div class="accordion-body"><p>إذا اكتشفت خللاً أو معلومة خاطئة ، أخبر مُرشِد أنك تريد التواصل مع مسؤول لإيصال مشكلتك.</p></div>
         </details>
       </div>
+      <!-- زر يفتح نافذة المحادثة -->
       <button id="ask" type="button">اسأل مرشد</button>
     </section>
 
+    <!-- صفحة "عن مرشد" -->
     <section id="about" class="page">
       <img class="logo" src="app-icon-512.png" alt="شعار مُرشِد">
       <h2>عن مُرشِد</h2>
@@ -123,6 +141,7 @@
     </section>
   </main>
 
+  <!-- مكتبة Dialogflow Messenger ونافذة المحادثة المرتبطة بالمساعد -->
   <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
   <df-messenger
     chat-title="مُرشِد"
@@ -131,17 +150,17 @@
     language-code="ar">
   </df-messenger>
 
+<!-- السكربت الأول: وظائف الصفحة نفسها -->
 <script>
 (function () {
+  // تسجيل Service Worker (من الملف sw.js) لدعم التطبيق على الهاتف
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function () {});
     });
   }
 
-
-  
-  // التنقل بين الصفحات
+  // التنقل بين الصفحات حسب الرابط (#) وتمييز الرابط الحالي
   var pages = ["home", "topics", "about"];
   function current() { return Math.max(0, pages.indexOf(location.hash.slice(1))); }
   function showPage() {
@@ -156,15 +175,15 @@
   window.addEventListener("hashchange", showPage);
   showPage();
 
-
-  
-  // السحب بين الصفحات
+  // السحب يمينًا ويسارًا للتنقل بين الصفحات
   var x = null, y = null;
+  // حفظ نقطة بداية اللمس (مع تجاهل اللمس بإصبعين أو داخل المحادثة)
   document.addEventListener("touchstart", function (e) {
     if (e.touches.length > 1 || e.target.closest("df-messenger")) { x = null; return; }
     x = e.touches[0].clientX;
     y = e.touches[0].clientY;
   }, { passive: true });
+  // عند رفع الإصبع: الانتقال إذا كان السحب أفقيًا وطويلًا بما يكفي
   document.addEventListener("touchend", function (e) {
     if (x === null) return;
     var dx = e.changedTouches[0].clientX - x;
@@ -175,9 +194,7 @@
     if (next >= 0 && next < pages.length) location.hash = pages[next];
   }, { passive: true });
 
-
-  
-  // الوضع الليلي
+  // الوضع الليلي: يطبّق الاختيار المحفوظ أو إعداد الجهاز، ويحفظ التغيير
   var btn = document.getElementById("themeBtn");
   function apply(dark) {
     document.body.classList.toggle("dark", dark);
@@ -192,9 +209,7 @@
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
   });
 
-
-  
-  // زر اسأل مرشد
+  // زر "اسأل مرشد": يضغط برمجيًا على أيقونة المحادثة
   document.getElementById("ask").addEventListener("click", function () {
     var m = document.querySelector("df-messenger");
     var icon = m && m.shadowRoot && m.shadowRoot.querySelector("#widgetIcon");
@@ -202,28 +217,42 @@
   });
 })();
 </script>
+
+<!-- السكربت الثاني: تعديل شكل نافذة المحادثة من الداخل -->
 <script>
 (function () {
+  // ملء الشاشة بالمحادثة على الهاتف
   var chatCss =
     "@media (max-width:600px){.chat-wrapper{position:fixed!important;top:0!important;left:0!important;" +
     "right:0!important;bottom:0!important;width:100vw!important;height:auto!important;" +
     "max-width:none!important;max-height:none!important;border-radius:0!important;}}";
+
+  // إبقاء أيقونة المحادثة فوق كل العناصر
   var iconCss = "#widgetIcon{z-index:2147483647!important;}";
+
+  // ضبط موضع عنوان المحادثة وزر الإغلاق
   var titleCss =
     "#dfTitlebar{transform:translateX(-14px)!important;}" +
     "#minimizeIcon{transform:translateX(-7px)!important;width:24px!important;height:24px!important;}";
+
+  // خلفية قائمة الرسائل والعلامة المائية
   var listCss =
     ".message-list-wrapper{background-color:var(--df-messenger-chat-background-color,#F6F2E8)!important;" +
     "background-image:url('https://madness710.github.io/murshid/watermark.png?v=1')!important;" +
     "background-repeat:no-repeat!important;background-position:center!important;" +
     "background-size:min(75%,360px) auto!important;}#messageList{background:transparent!important;}";
+
+  // إزالة الحدود والظلال من مربع الكتابة
   var inputCss =
     "*:focus,*:focus-visible{outline:none!important;box-shadow:none!important;}" +
     ".input-box-wrapper,.input-box-wrapper *{border:none!important;outline:none!important;box-shadow:none!important;}" +
     "input,textarea,[contenteditable]{border:none!important;outline:none!important;box-shadow:none!important;" +
     "background:transparent!important;-webkit-appearance:none!important;-webkit-tap-highlight-color:transparent!important;}";
+
+  // سهم الرجوع الذي يحل محل أيقونة التصغير
   var backArrow = '<path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="#FFFFFF"/>';
 
+  // دالة تضيف التنسيق مرة واحدة داخل Shadow DOM
   function addStyle(root, id, css) {
     if (root && !root.querySelector("#" + id)) {
       var s = document.createElement("style");
@@ -232,6 +261,8 @@
       root.appendChild(s);
     }
   }
+
+  // دالة تبحث عن عنصر داخل طبقات Shadow DOM المتداخلة
   function findFirst(root, sel) {
     var found = root.querySelector(sel);
     if (found) return found;
@@ -245,6 +276,7 @@
     return null;
   }
 
+  // كل نصف ثانية: تطبيق التعديلات على المحادثة بعد تحميلها
   setInterval(function () {
     var m = document.querySelector("df-messenger");
     if (!m || !m.shadowRoot) return;
@@ -253,8 +285,6 @@
     if (!chat || !chat.shadowRoot) return;
     addStyle(chat.shadowRoot, "murshid-chat-style", chatCss);
 
-
-    
     // إخفاء الدائرة أثناء فتح المحادثة على الهاتف
     var w = chat.shadowRoot.querySelector(".chat-wrapper");
     var fab = m.shadowRoot.querySelector("#widgetIcon");
@@ -264,6 +294,7 @@
       fab.style.display = open && window.innerWidth <= 600 ? "none" : "";
     }
 
+    // تنسيق شريط العنوان واستبدال أيقونته بسهم الرجوع
     var tb = chat.shadowRoot.querySelector("df-messenger-titlebar");
     if (tb && tb.shadowRoot) {
       addStyle(tb.shadowRoot, "murshid-title-style", titleCss);
@@ -274,6 +305,8 @@
         icon.innerHTML = backArrow;
       }
     }
+
+    // تطبيق تنسيق قائمة الرسائل ومربع الكتابة
     var list = chat.shadowRoot.querySelector("df-message-list");
     if (list && list.shadowRoot) addStyle(list.shadowRoot, "murshid-list-style", listCss);
     var box = findFirst(chat.shadowRoot, ".input-box-wrapper");
