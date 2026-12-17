@@ -70,7 +70,7 @@
     <strong><img src="app-icon-192.png" alt="">مُرشِد</strong>
     <div>
       <a href="#home">الرئيسية</a><a href="#topics">الخدمات</a><a href="#about">عن مرشد</a>
-      <button id="themeBtn" type="button" aria-label="الوضع الليلي"><i class=bi bi-toggle-on></i></button>
+      <button id="themeBtn" type="button" aria-label="الوضع الليلي">🌙</button>
     </div>
   </nav>
 
@@ -181,7 +181,7 @@
   var btn = document.getElementById("themeBtn");
   function apply(dark) {
     document.body.classList.toggle("dark", dark);
-    btn.textContent = dark ? "☀️" : <i class="bi bi-toggle-on></i>";
+    btn.textContent = dark ? "☀️" : "🌙";
   }
   var saved = null;
   try { saved = localStorage.getItem("theme"); } catch (e) {}
