@@ -46,6 +46,8 @@
     z-index:999;
   }
 
+
+  
   /* الوضع الليلي */
   body.dark { background:#101813; color:#E6EFE9; }
   body.dark h1, body.dark .accordion-header { color:#7FCFA3; }
@@ -137,6 +139,8 @@
     });
   }
 
+
+  
   // التنقل بين الصفحات
   var pages = ["home", "topics", "about"];
   function current() { return Math.max(0, pages.indexOf(location.hash.slice(1))); }
@@ -152,6 +156,8 @@
   window.addEventListener("hashchange", showPage);
   showPage();
 
+
+  
   // السحب بين الصفحات
   var x = null, y = null;
   document.addEventListener("touchstart", function (e) {
@@ -169,6 +175,8 @@
     if (next >= 0 && next < pages.length) location.hash = pages[next];
   }, { passive: true });
 
+
+  
   // الوضع الليلي
   var btn = document.getElementById("themeBtn");
   function apply(dark) {
@@ -184,6 +192,8 @@
     try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
   });
 
+
+  
   // زر اسأل مرشد
   document.getElementById("ask").addEventListener("click", function () {
     var m = document.querySelector("df-messenger");
@@ -243,6 +253,8 @@
     if (!chat || !chat.shadowRoot) return;
     addStyle(chat.shadowRoot, "murshid-chat-style", chatCss);
 
+
+    
     // إخفاء الدائرة أثناء فتح المحادثة على الهاتف
     var w = chat.shadowRoot.querySelector(".chat-wrapper");
     var fab = m.shadowRoot.querySelector("#widgetIcon");
