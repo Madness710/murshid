@@ -1,1 +1,61 @@
+/* التنسيق العام لجسم الصفحة */
+body { margin:0; font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif; background:#F6F2E8; color:#1B2B22; line-height:1.7; }
 
+/* شريط التنقل العلوي: الشعار والروابط */
+nav { position:sticky; top:0; background:#0F5C3A; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px; padding:10px 16px; }
+nav strong { color:#fff; font-size:22px; display:flex; align-items:center; gap:8px; }
+nav strong img { width:36px; height:36px; border-radius:50%; background:#fff; }
+nav a { color:#fff; text-decoration:none; padding:6px 10px; display:inline-block; }
+nav a[aria-current="page"] { border-bottom:3px solid #fff; }
+
+/* منطقة المحتوى، الشعار، العنوان، والأزرار */
+main { max-width:560px; min-height:80vh; margin:auto; padding:28px 20px 120px; text-align:center; touch-action:pan-y pinch-zoom; }
+.logo { width:96px; height:96px; }
+h1 { color:#0F5C3A; margin:8px 0 0; }
+button { font:inherit; font-size:17px; padding:16px 8px; border-radius:12px; border:2px solid #0F5C3A; background:#fff; color:#0F5C3A; cursor:pointer; }
+#ask { width:100%; background:#0F5C3A; color:#fff; }
+
+/* إظهار الصفحة النشطة فقط وإخفاء الباقي */
+.page { display:none; }
+.page.active { display:block; }
+
+/* القوائم المنسدلة في صفحة الخدمات */
+.accordion { text-align:right; margin:16px 0; }
+.accordion-item { background:#fff; border:1px solid #E3DCC8; border-radius:12px; margin-bottom:8px; }
+.accordion-header { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:14px; cursor:pointer; font-weight:bold; color:#0F5C3A; list-style:none; }
+.accordion-header::-webkit-details-marker { display:none; }
+.accordion-icon { width:16px; height:16px; flex-shrink:0; transition:transform .2s; }
+.accordion-item[open] .accordion-icon { transform:rotate(180deg); }
+.accordion-body { padding:0 14px 14px; }
+
+/* ألوان نافذة المحادثة في الوضع النهاري */
+df-messenger {
+  --df-messenger-bot-message:#FFFFFF;
+  --df-messenger-user-message:#D6E8DB;
+  --df-messenger-font-color:#1B2B22;
+  --df-messenger-button-titlebar-color:#0F5C3A;
+  --df-messenger-button-titlebar-font-color:#FFFFFF;
+  --df-messenger-chat-background-color:#F6F2E8;
+  --df-messenger-input-box-color:#FFFFFF;
+  --df-messenger-input-font-color:#1B2B22;
+  --df-messenger-input-placeholder-font-color:#6B7A70;
+  --df-messenger-send-icon:#0F5C3A;
+  --df-messenger-minimized-chat-close-icon-color:#FFFFFF;
+  z-index:999;
+}
+
+/* الوضع الليلي: ألوان الصفحة وزر التبديل والمحادثة */
+body.dark { background:#101813; color:#E6EFE9; }
+body.dark h1, body.dark .accordion-header { color:#7FCFA3; }
+body.dark .accordion-item { background:#1A261F; border-color:#2F4A3B; }
+#themeBtn { font-size:18px; padding:2px 8px; border:0; background:transparent; color:#fff; }
+body.dark df-messenger {
+  --df-messenger-bot-message:#1A261F;
+  --df-messenger-user-message:#24503A;
+  --df-messenger-font-color:#E6EFE9;
+  --df-messenger-chat-background-color:#101813;
+  --df-messenger-input-box-color:#1A261F;
+  --df-messenger-input-font-color:#E6EFE9;
+  --df-messenger-input-placeholder-font-color:#9DB0A4;
+  --df-messenger-send-icon:#7FCFA3;
+}
