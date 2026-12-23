@@ -20,14 +20,28 @@
 </head>
 <body>
   <!-- شريط التنقل: اسم التطبيق، روابط الصفحات، وزر الوضع الليلي -->
-  <nav>
-    <strong><img src="app-icon-192.png" alt="">مُرشِد</strong>
-    <div>
-      <a href="#home">الرئيسية</a><a href="#topics">الخدمات</a><a href="#about">عن مرشد</a>
-      <button id="themeBtn" type="button" aria-label="الوضع الليلي"><i class="bi bi-moon-fill"></i></button>
-    </div>
-  </nav>
+<nav class="d-flex align-items-center justify-content-between flex-wrap gap-2 p-2">
+  <strong>
+    <img src="app-icon-192.png" alt="" width="32" height="32"> مُرشِد
+  </strong>
 
+  <ul class="nav nav-pills align-items-center">
+    <li class="nav-item">
+      <a class="nav-link active" aria-current="page" href="#home">الرئيسية</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#topics">الخدمات</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#about">عن مرشد</a>
+    </li>
+    <li class="nav-item">
+      <button id="themeBtn" type="button" class="btn nav-link" aria-label="الوضع الليلي">
+        <i class="bi bi-moon-fill"></i>
+      </button>
+    </li>
+  </ul>
+</nav>
   <!-- المحتوى: ثلاث صفحات داخل ملف واحد -->
   <main>
     <!-- الصفحة الرئيسية -->
