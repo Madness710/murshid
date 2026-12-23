@@ -44,7 +44,7 @@ df-messenger {
   z-index:999;
 }
 
-/* الوضع الليلي: ألوان الصفحة وزر التبديل والمحادثة */
+/* ألوان نافذة المحادثة في الوضع الليلي */
 body.dark { background:#101813; color:#E6EFE9; }
 body.dark h1, body.dark .accordion-header { color:#7FCFA3; }
 body.dark .accordion-item { background:#1A261F; border-color:#2F4A3B; }
