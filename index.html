@@ -198,8 +198,9 @@
   var iconCss = "#widgetIcon{z-index:2147483647!important;}";
 
   // ضبط موضع عنوان المحادثة وزر الإغلاق
+ // ضبط موضع عنوان المحادثة وزر الإغلاق
   var titleCss =
-    "#dfTitlebar{transform:translateX(-14px)!important;}" +
+    "#dfTitlebar{transform:translateX(-14px)!important;display:flex!important;align-items:center!important;}" +
     "#minimizeIcon{transform:translateX(-7px)!important;width:24px!important;height:24px!important;}";
 
   // خلفية قائمة الرسائل والعلامة المائية
@@ -272,7 +273,7 @@
         img.id = "murshid-logo";
         img.src = logoUrl;
         img.alt = "";
-        img.style.cssText = "width:28px;height:28px;border-radius:50%;background:#fff;object-fit:cover;margin-inline-end:8px;flex-shrink:0;";
+       img.style.cssText = "width:28px;height:28px;border-radius:50%;background:#fff;object-fit:cover;margin-inline-end:8px;flex-shrink:0;align-self:center;position:relative;top:6px;";
         bar.insertBefore(img, bar.firstChild);
       }
       var icon = tb.shadowRoot.querySelector("#minimizeIcon");
