@@ -191,6 +191,14 @@ body.dark .accordion-item {
   border-color: #2F4A3B;
 }
 
+/* نص القوائم المنسدلة في الوضع الليلي: أبيض فاتح ليظهر على الخلفية الداكنة */
+body.dark .accordion { --bs-accordion-color: #E6EFE9; --bs-accordion-bg: #1A261F; }
+body.dark .accordion-item,
+body.dark .accordion-body,
+body.dark .accordion-body p {
+  color: #E6EFE9;
+}
+
 /* زر تبديل الوضع الليلي: بلا إطار وخلفية شفافة */
 #themeBtn {
   font-size: 18px;
