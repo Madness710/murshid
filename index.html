@@ -110,4 +110,186 @@
   <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
   <df-messenger
     chat-title="مُرشِد"
-    chat-icon="https://madness710.github
+    chat-icon="https://madness710.github.io/murshid/chat-icon.png"
+    agent-id="231ad580-e025-411b-bb02-ec3431c3d77a"
+    language-code="ar">
+  </df-messenger>
+
+<!-- السكربت الأول: وظائف الصفحة نفسها -->
+<script>
+(function () {
+  // تسجيل Service Worker (من الملف sw.js) لدعم التطبيق على الهاتف
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+
+  // التنقل بين الصفحات حسب الرابط (#) وتمييز الرابط الحالي (بخاصية aria-current وكلاس active)
+  var pages = ["home", "topics", "about"];
+  function current() { return Math.max(0, pages.indexOf(location.hash.slice(1))); }
+  function showPage() {
+    var id = pages[current()];
+    document.querySelectorAll(".page").forEach(function (p) { p.classList.toggle("active", p.id === id); });
+    document.querySelectorAll("nav a").forEach(function (a) {
+      if (a.hash === "#" + id) { a.setAttribute("aria-current", "page"); a.classList.add("active"); }
+      else { a.removeAttribute("aria-current"); a.classList.remove("active"); }
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", showPage);
+  showPage();
+
+  // السحب يمينًا ويسارًا للتنقل بين الصفحات
+  var x = null, y = null;
+  // حفظ نقطة بداية اللمس (مع تجاهل اللمس بإصبعين أو داخل المحادثة)
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches.length > 1 || e.target.closest("df-messenger")) { x = null; return; }
+    x = e.touches[0].clientX;
+    y = e.touches[0].clientY;
+  }, { passive: true });
+  // عند رفع الإصبع: الانتقال إذا كان السحب أفقيًا وطويلًا بما يكفي
+  document.addEventListener("touchend", function (e) {
+    if (x === null) return;
+    var dx = e.changedTouches[0].clientX - x;
+    var dy = e.changedTouches[0].clientY - y;
+    x = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    var next = current() + (dx > 0 ? 1 : -1);
+    if (next >= 0 && next < pages.length) location.hash = pages[next];
+  }, { passive: true });
+
+  // الوضع الليلي: يطبّق الاختيار المحفوظ أو إعداد الجهاز، ويحفظ التغيير
+  var btn = document.getElementById("themeBtn");
+  function apply(dark) {
+    document.body.classList.toggle("dark", dark);
+    btn.innerHTML = dark ? '<i class="bi bi-sun-fill"></i>' : '<i class="bi bi-moon-fill"></i>';
+  }
+  var saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (e) {}
+  apply(saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  btn.addEventListener("click", function () {
+    var dark = !document.body.classList.contains("dark");
+    apply(dark);
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+  });
+
+  // زر "اسأل مرشد": يضغط برمجيًا على أيقونة المحادثة
+  document.getElementById("ask").addEventListener("click", function () {
+    var m = document.querySelector("df-messenger");
+    var icon = m && m.shadowRoot && m.shadowRoot.querySelector("#widgetIcon");
+    if (icon) icon.click();
+  });
+})();
+</script>
+
+<!-- السكربت الثاني: تعديل شكل نافذة المحادثة من الداخل -->
+<script>
+(function () {
+  // ملء الشاشة بالمحادثة على الهاتف
+  var chatCss =
+    "@media (max-width:600px){.chat-wrapper{position:fixed!important;top:0!important;left:0!important;" +
+    "right:0!important;bottom:0!important;width:100vw!important;height:auto!important;" +
+    "max-width:none!important;max-height:none!important;border-radius:0!important;}}";
+  // أيقونة مرشد الصغيرة بجانب العنوان (مثل واتساب)
+  var logoUrl = "https://madness710.github.io/murshid/NEW.png.png";
+
+  // إبقاء أيقونة المحادثة فوق كل العناصر
+  var iconCss = "#widgetIcon{z-index:2147483647!important;}";
+
+  // ضبط موضع عنوان المحادثة وزر الإغلاق
+  var titleCss =
+    "#dfTitlebar{transform:translateX(-14px)!important;}" +
+    "#minimizeIcon{transform:translateX(-7px)!important;width:24px!important;height:24px!important;}";
+
+  // خلفية قائمة الرسائل والعلامة المائية
+  var listCss =
+    ".message-list-wrapper{background-color:var(--df-messenger-chat-background-color,#F6F2E8)!important;" +
+    "background-image:url('https://madness710.github.io/murshid/watermark.png?v=1')!important;" +
+    "background-repeat:no-repeat!important;background-position:center!important;" +
+    "background-size:min(75%,360px) auto!important;}#messageList{background:transparent!important;}";
+
+  // إزالة الحدود والظلال من مربع الكتابة
+ var inputCss =
+  ".input-box-wrapper{background-color:var(--df-messenger-input-box-color,#FFFFFF)!important;}" +
+  "*:focus,*:focus-visible{outline:none!important;box-shadow:none!important;}" +
+  ".input-box-wrapper,.input-box-wrapper *{border:none!important;outline:none!important;box-shadow:none!important;}" +
+  "input,textarea,[contenteditable]{border:none!important;outline:none!important;box-shadow:none!important;" +
+  "background:transparent!important;-webkit-appearance:none!important;-webkit-tap-highlight-color:transparent!important;}";
+
+  // سهم الرجوع الذي يحل محل أيقونة التصغير
+  var backArrow = '<path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="#FFFFFF"/>';
+
+  // دالة تضيف التنسيق مرة واحدة داخل Shadow DOM
+  function addStyle(root, id, css) {
+    if (root && !root.querySelector("#" + id)) {
+      var s = document.createElement("style");
+      s.id = id;
+      s.textContent = css;
+      root.appendChild(s);
+    }
+  }
+
+  // دالة تبحث عن عنصر داخل طبقات Shadow DOM المتداخلة
+  function findFirst(root, sel) {
+    var found = root.querySelector(sel);
+    if (found) return found;
+    var all = root.querySelectorAll("*");
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].shadowRoot) {
+        var r = findFirst(all[i].shadowRoot, sel);
+        if (r) return r;
+      }
+    }
+    return null;
+  }
+
+  // كل نصف ثانية: تطبيق التعديلات على المحادثة بعد تحميلها
+  setInterval(function () {
+    var m = document.querySelector("df-messenger");
+    if (!m || !m.shadowRoot) return;
+    addStyle(m.shadowRoot, "murshid-icon-style", iconCss);
+    var chat = m.shadowRoot.querySelector("df-messenger-chat");
+    if (!chat || !chat.shadowRoot) return;
+    addStyle(chat.shadowRoot, "murshid-chat-style", chatCss);
+
+    // إخفاء الدائرة أثناء فتح المحادثة على الهاتف
+    var w = chat.shadowRoot.querySelector(".chat-wrapper");
+    var fab = m.shadowRoot.querySelector("#widgetIcon");
+    if (w && fab) {
+      var st = getComputedStyle(w);
+      var open = st.display !== "none" && st.visibility !== "hidden" && st.opacity !== "0";
+      fab.style.display = open && window.innerWidth <= 600 ? "none" : "";
+    }
+
+    // تنسيق شريط العنوان واستبدال أيقونته بسهم الرجوع
+    var tb = chat.shadowRoot.querySelector("df-messenger-titlebar");
+    if (tb && tb.shadowRoot) {
+      addStyle(tb.shadowRoot, "murshid-title-style", titleCss);
+      var bar = tb.shadowRoot.querySelector("#dfTitlebar");
+      if (bar && !tb.shadowRoot.querySelector("#murshid-logo")) {
+        var img = document.createElement("img");
+        img.id = "murshid-logo";
+        img.src = logoUrl;
+        img.alt = "";
+        img.style.cssText = "width:28px;height:28px;border-radius:50%;background:#fff;object-fit:cover;margin-inline-end:8px;flex-shrink:0;";
+        bar.insertBefore(img, bar.firstChild);
+      }
+      var icon = tb.shadowRoot.querySelector("#minimizeIcon");
+      if (icon && !icon.getAttribute("data-murshid")) {
+        icon.setAttribute("viewBox", "0 0 24 24");
+        icon.setAttribute("data-murshid", "1");
+        icon.innerHTML = backArrow;
+      }
+    }
+
+    // تطبيق تنسيق قائمة الرسائل ومربع الكتابة
+    var list = chat.shadowRoot.querySelector("df-message-list");
+    if (list && list.shadowRoot) addStyle(list.shadowRoot, "murshid-list-style", listCss);
+    var box = findFirst(chat.shadowRoot, ".input-box-wrapper");
+    if (box) addStyle(box.getRootNode(), "murshid-input-style", inputCss);
+  }, 500);
+})();
+</script>
+</body>
+</html>
