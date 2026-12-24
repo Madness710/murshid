@@ -191,6 +191,8 @@
     "@media (max-width:600px){.chat-wrapper{position:fixed!important;top:0!important;left:0!important;" +
     "right:0!important;bottom:0!important;width:100vw!important;height:auto!important;" +
     "max-width:none!important;max-height:none!important;border-radius:0!important;}}";
+  // أيقونة مرشد الصغيرة بجانب العنوان (مثل واتساب)
+  var logoUrl = "https://madness710.github.io/murshid/NEW.png.png";
 
   // إبقاء أيقونة المحادثة فوق كل العناصر
   var iconCss = "#widgetIcon{z-index:2147483647!important;}";
@@ -264,6 +266,17 @@
     var tb = chat.shadowRoot.querySelector("df-messenger-titlebar");
     if (tb && tb.shadowRoot) {
       addStyle(tb.shadowRoot, "murshid-title-style", titleCss);
+      var title = tb.shadowRoot.querySelector("#dfTitlebar .title, .title, #titleText");
+      if (title && !tb.shadowRoot.querySelector("#murshid-logo")) {
+        var img = document.createElement("img");
+        img.id = "murshid-logo";
+        img.src = logoUrl;
+        img.alt = "";
+        img.style.cssText = "width:28px;height:28px;border-radius:50%;background:#fff;object-fit:cover;margin-inline-end:8px;vertical-align:middle;";
+        title.parentNode.insertBefore(img, title);
+        title.parentNode.style.display = "flex";
+        title.parentNode.style.alignItems = "center";
+      }
       var icon = tb.shadowRoot.querySelector("#minimizeIcon");
       if (icon && !icon.getAttribute("data-murshid")) {
         icon.setAttribute("viewBox", "0 0 24 24");
